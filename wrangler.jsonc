@@ -6,21 +6,14 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "run_worker_first": ["/api*", "/uploads/*"]
+    "run_worker_first": ["/api*"]
   },
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "bargain-game-db",
-      "database_id": "00000000-0000-0000-0000-000000000000"
-    }
-  ],
-  "r2_buckets": [
-    {
-      "binding": "UPLOADS",
-      "bucket_name": "bargain-game-uploads"
+      "database_id": "16a2ef4f-7e8c-436d-a9fe-e7c18bf9eb77"
     }
   ],
   "observability": { "enabled": true }
 }
-

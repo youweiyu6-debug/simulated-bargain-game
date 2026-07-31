@@ -190,6 +190,24 @@ function openProductForm(id = 0) {
   showModal('productModal');
 }
 
+async function optimizeProductImage(file) {
+  if (!file || file.size <= 900 * 1024) return file;
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+  canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+  canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+  let quality = .82, blob;
+  do {
+    blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/webp', quality));
+    quality -= .1;
+  } while (blob?.size > 900 * 1024 && quality >= .42);
+  if (!blob || blob.size > 1024 * 1024) throw new Error('图片压缩后仍超过 1MB，请选择尺寸更小的图片。');
+  return new File([blob], `${file.name.replace(/\.[^.]+$/, '') || 'product'}.webp`, { type: 'image/webp' });
+}
+
 async function saveProduct(event) {
   event.preventDefault();
   const form = event.currentTarget;
@@ -197,7 +215,9 @@ async function saveProduct(event) {
   if (!(original > target && target > cost)) return toast('价格必须满足：原价 > 优惠价 > 成本价。', 'bad');
   const button = $('.btn-red', form); button.disabled = true;
   try {
-    const result = await api('save-product', { method: 'POST', body: new FormData(form) });
+    const body = new FormData(form), file = body.get('image');
+    if (file instanceof File && file.size) body.set('image', await optimizeProductImage(file));
+    const result = await api('save-product', { method: 'POST', body });
     hideModal('productModal'); toast(result.message, 'good'); await bootstrap(); showPage('seller');
   } catch (error) { toast(error.message, 'bad'); }
   finally { button.disabled = false; }

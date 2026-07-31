@@ -2,6 +2,8 @@
 
 仅供线上模拟互动娱乐的砍价网页小游戏。所有商品、价格与记录均为虚拟内容，不提供购买、付款、发货或线下交易功能。
 
+线上演示：https://simulated-bargain-game.youweiyu6.workers.dev
+
 ## 功能
 
 - 强制勾选免责声明后才可访问
@@ -11,7 +13,7 @@
 - 成本价彩蛋、成功/失败结果提示、五级成就、烟花与手势动画
 - 商品留言、浏览量、买家战绩与卖家统计
 - 响应式桌面/移动端界面
-- PHP + MySQL 完整实现，以及 Cloudflare Workers + D1 + R2 等价线上实现
+- PHP + MySQL 完整实现，以及 Cloudflare Workers + D1 等价线上实现
 
 ## 本地运行（PHP + MySQL）
 
@@ -33,7 +35,7 @@ docker compose down
 
 ## Cloudflare 部署
 
-Cloudflare 本身不能运行 PHP/MySQL，因此仓库同时提供行为等价的 Workers + D1 + R2 版本。前端文件完全共用。
+Cloudflare 本身不能运行 PHP/MySQL，因此仓库同时提供行为等价的 Workers + D1 版本。前端文件完全共用。Cloudflare 版把不超过 1MB 的图片以 Data URL 保存到 D1，无需开通 R2 订阅。
 
 1. 安装依赖并登录：
 
@@ -46,7 +48,6 @@ Cloudflare 本身不能运行 PHP/MySQL，因此仓库同时提供行为等价�
 
    ```bash
    npx wrangler d1 create bargain-game-db
-   npx wrangler r2 bucket create bargain-game-uploads
    ```
 
 3. 把 D1 命令返回的 `database_id` 写入 `wrangler.jsonc`，然后迁移并部署：

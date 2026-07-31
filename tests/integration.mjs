@@ -1,9 +1,8 @@
 import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
 
 const base = process.env.BASE_URL || 'http://127.0.0.1:8787';
-const imagePath = new URL('../design/home-concept.png', import.meta.url);
+const testPng = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64');
 const seller = randomBytes(32).toString('hex');
 const buyer = randomBytes(32).toString('hex');
 
@@ -25,7 +24,7 @@ form.set('description', '由自动化验收创建的虚拟商品。');
 form.set('original_price', '199');
 form.set('target_price', '80');
 form.set('cost_price', '60');
-form.set('image', new Blob([await readFile(imagePath)], { type: 'image/png' }), 'qa-product.png');
+form.set('image', new Blob([testPng], { type: 'image/png' }), 'qa-product.png');
 
 const created = await request('save-product', seller, '验收卖家', { method: 'POST', body: form });
 assert.equal(created.ok, true);

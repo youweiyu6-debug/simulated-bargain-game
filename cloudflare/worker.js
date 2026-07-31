@@ -38,18 +38,20 @@ async function requireUser(request, env) {
 function extensionFor(file) {
   const allowed = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
   if (!(file instanceof File) || !allowed[file.type]) fail('仅支持有效的 JPG、PNG、WebP 图片。');
-  if (file.size > 5 * 1024 * 1024) fail('图片不能超过 5MB。');
+  if (file.size > 1024 * 1024) fail('Cloudflare 版本的图片不能超过 1MB。');
   return allowed[file.type];
 }
 
-async function saveImage(file, env) {
+async function saveImage(file) {
   const ext = extensionFor(file);
   const bytes = new Uint8Array(await file.arrayBuffer());
   const valid = ext === 'jpg' ? bytes[0] === 0xff && bytes[1] === 0xd8 : ext === 'png' ? bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47 : String.fromCharCode(...bytes.slice(0, 4)) === 'RIFF' && String.fromCharCode(...bytes.slice(8, 12)) === 'WEBP';
   if (!valid) fail('图片内容与文件格式不符。');
-  const key = `${crypto.randomUUID()}.${ext}`;
-  await env.UPLOADS.put(key, bytes, { httpMetadata: { contentType: file.type, cacheControl: 'public, max-age=31536000, immutable' } });
-  return `/uploads/${key}`;
+  let binary = '';
+  for (let offset = 0; offset < bytes.length; offset += 0x8000) {
+    binary += String.fromCharCode(...bytes.subarray(offset, offset + 0x8000));
+  }
+  return `data:${file.type};base64,${btoa(binary)}`;
 }
 
 async function bootstrap(env, user) {
@@ -86,23 +88,21 @@ async function saveProduct(request, env, user) {
     const existing = await env.DB.prepare('SELECT image_path FROM products WHERE id=? AND seller_id=?').bind(id,user.id).first();
     if (!existing) fail('无权编辑该商品。', 403);
     const hasImage = data.image instanceof File && data.image.size > 0;
-    const image = hasImage ? await saveImage(data.image, env) : existing.image_path;
+    const image = hasImage ? await saveImage(data.image) : existing.image_path;
     await env.DB.prepare('UPDATE products SET name=?,description=?,image_path=?,original_price=?,target_price=?,cost_price=?,updated_at=CURRENT_TIMESTAMP WHERE id=? AND seller_id=?').bind(name,description,image,original,target,cost,id,user.id).run();
-    if (hasImage) await env.UPLOADS.delete(existing.image_path.replace('/uploads/',''));
     return json({ ok: true, message: '商品已更新。' });
   }
   if (!(data.image instanceof File) || !data.image.size) fail('请选择要上传的图片。');
-  const image = await saveImage(data.image, env);
+  const image = await saveImage(data.image);
   const result = await env.DB.prepare('INSERT INTO products(seller_id,name,description,image_path,original_price,target_price,cost_price) VALUES(?,?,?,?,?,?,?)').bind(user.id,name,description,image,original,target,cost).run();
   return json({ ok: true, message: '模拟商品发布成功。', id: result.meta.last_row_id });
 }
 
 async function deleteProduct(request, env, user) {
   const { id } = await inputOf(request);
-  const product = await env.DB.prepare('SELECT image_path FROM products WHERE id=? AND seller_id=?').bind(Number(id),user.id).first();
+  const product = await env.DB.prepare('SELECT id FROM products WHERE id=? AND seller_id=?').bind(Number(id),user.id).first();
   if (!product) fail('无权删除该商品。', 403);
   await env.DB.prepare('DELETE FROM products WHERE id=? AND seller_id=?').bind(Number(id),user.id).run();
-  await env.UPLOADS.delete(product.image_path.replace('/uploads/',''));
   return json({ ok: true, message: '商品已删除。' });
 }
 
@@ -162,12 +162,6 @@ export default {
     try {
       const url = new URL(request.url);
       if (url.pathname === '/api' || url.pathname === '/api/') return await routeApi(request,env);
-      if (url.pathname.startsWith('/uploads/')) {
-        const object = await env.UPLOADS.get(url.pathname.slice('/uploads/'.length));
-        if (!object) return new Response('Not found',{status:404});
-        const headers = new Headers(); object.writeHttpMetadata(headers); headers.set('etag',object.httpEtag); headers.set('x-content-type-options','nosniff');
-        return new Response(object.body,{headers});
-      }
       return env.ASSETS.fetch(request);
     } catch (error) {
       console.error(error);
