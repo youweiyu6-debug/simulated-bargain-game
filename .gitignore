@@ -1,0 +1,8 @@
+.env
+.wrangler/
+node_modules/
+public/uploads/*
+!public/uploads/.gitkeep
+*.log
+.DS_Store
+

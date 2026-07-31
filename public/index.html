@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ff5e52">
+  <meta name="description" content="砍价乐园是仅供娱乐的虚拟模拟砍价小游戏，不涉及真实商品交易。">
+  <title>砍价乐园｜模拟砍价小游戏</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <div class="notice-bar" role="note"><span>📣</span> 温馨提示：模拟砍价娱乐平台，内容全部虚拟，无真实交易！</div>
+
+  <div id="disclaimerGate" class="gate" role="dialog" aria-modal="true" aria-labelledby="disclaimerTitle">
+    <section class="legal-card">
+      <div class="legal-icon">⚖</div>
+      <p class="legal-kicker">进入乐园前，请先了解</p>
+      <h1 id="disclaimerTitle">免责声明</h1>
+      <ol>
+        <li>本网站属于线上模拟互动娱乐工具，所有展示商品、价格、砍价记录均为虚拟模拟内容。平台不存在实物售卖功能，不支持真实下单、付款、线下交易，无任何商品发货服务。</li>
+        <li>页面内全部价格数值仅用于娱乐体验，不代表任何商家真实售价，不存在商业议价、代购服务。</li>
+        <li>严禁任何用户借本站内容诱导线下转账、私下交易，一切线下私下资金往来与本站无关，风险由当事人自行承担。</li>
+        <li>用户在使用本站服务时，应当自觉遵守国家法律法规，文明互动。如因违规使用网站产生纠纷，相关责任由使用者自行承担。</li>
+        <li>本站保留随时调整功能、维护、暂停服务的权利。</li>
+      </ol>
+      <label class="check-row"><input id="disclaimerCheck" type="checkbox"> <span>我已认真阅读并充分知晓以上内容</span></label>
+      <button id="enterBtn" class="btn btn-primary btn-wide" disabled>同意并进入砍价乐园</button>
+      <p class="legal-foot">仅供互动娱乐 · 不提供任何真实交易</p>
+    </section>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#home" data-page="home" aria-label="砍价乐园首页">
+      <span class="brand-mark">¥</span><span>砍价乐园</span>
+    </a>
+    <nav class="top-nav" aria-label="主导航">
+      <button data-page="market" class="nav-link"><span>▣</span>商品市场</button>
+      <button data-page="achievements" class="nav-link"><span>♛</span>我的成就</button>
+      <button data-page="seller" class="nav-link"><span>▤</span>卖家中心</button>
+    </nav>
+    <button id="profileBtn" class="profile"><span class="avatar">砍</span><span id="profileName">砍价玩家</span><span>⌄</span></button>
+  </header>
+
+  <main id="app" class="app-shell" tabindex="-1">
+    <section id="homePage" class="page home-page active" data-page-view="home">
+      <div class="hero-copy">
+        <p>纯属娱乐，轻松出价</p>
+        <h1>今天，试试把价格<br><em>砍到心里</em></h1>
+        <p class="hero-sub">三次机会，步步加价。用一点判断和好运气，解锁属于你的砍价称号。</p>
+      </div>
+      <div class="confetti confetti-a"></div><div class="confetti confetti-b"></div>
+      <div class="portal-grid" aria-label="功能入口">
+        <button class="portal portal-blue" data-page="market"><span class="portal-icon">▣</span><span><strong>商品市场</strong><small>发现好物，尽情砍价</small></span><b>›</b></button>
+        <button class="portal portal-yellow" data-page="achievements"><span class="portal-icon">♛</span><span><strong>我的成就</strong><small>查看战绩，收集勋章</small></span><b>›</b></button>
+        <button class="portal portal-red" data-page="seller"><span class="portal-icon">▤</span><span><strong>卖家中心</strong><small>发布商品，管理砍价</small></span><b>›</b></button>
+      </div>
+      <div class="home-preview">
+        <div><p class="section-label">热门商品</p><h2>一起砍起来</h2><p>这些虚拟商品正在被玩家热情出价中</p></div>
+        <button class="text-link" data-page="market">查看全部 →</button>
+      </div>
+      <div id="homeProducts" class="product-strip"></div>
+      <div class="trust-row"><span>🛡️ <b>纯属娱乐</b><small>无真实交易</small></span><span>😊 <b>轻松有趣</b><small>呼朋引伴来砍价</small></span><span>🏅 <b>成就收集</b><small>解锁专属称号</small></span><span>🌱 <b>文明互动</b><small>温柔发言每一天</small></span></div>
+    </section>
+
+    <section id="marketPage" class="page" data-page-view="market">
+      <div class="page-heading"><div><p class="section-label">商品市场</p><h1>选一件心仪好物，开始模拟砍价</h1><p>所有价格和商品均为虚拟展示，不涉及购买、付款或发货。</p></div><div class="search-wrap"><input id="productSearch" type="search" placeholder="搜索商品名称"><span>⌕</span></div></div>
+      <div class="market-layout">
+        <div><div id="marketList" class="market-list"></div><div id="emptyMarket" class="empty-state hidden"><span>🛍️</span><h3>市场还没有商品</h3><p>去卖家中心发布第一个虚拟商品吧。</p></div></div>
+        <aside id="bargainPanel" class="bargain-panel" aria-live="polite">
+          <div class="panel-empty"><span>☝</span><h2>先选择一件商品</h2><p>点击商品旁的“去砍价”，这里会出现三次出价机会和留言区。</p></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="achievementsPage" class="page" data-page-view="achievements">
+      <div class="page-heading"><div><p class="section-label">我的成就</p><h1>每一次出价，都算成长</h1><p>买家战绩与卖家数据都在这里清楚呈现。</p></div></div>
+      <div class="stats-grid"><article class="stat success"><span>✓</span><div><small>砍价成功</small><strong id="successCount">0</strong><b>次</b></div></article><article class="stat failed"><span>×</span><div><small>砍价失败</small><strong id="failedCount">0</strong><b>次</b></div></article><article class="stat title-stat"><span>♛</span><div><small>当前称号</small><strong id="currentTitle">尚未解锁</strong></div></article></div>
+      <section class="achievement-track"><div class="track-head"><div><p class="section-label">称号之路</p><h2>一路向前，成为砍价战将</h2></div><p id="nextAchievement">再成功 3 次解锁“砍价新兵”</p></div><div id="milestoneList" class="milestone-list"></div></section>
+      <section class="history-section"><div><p class="section-label">买家记录</p><h2>我的砍价商品</h2></div><div id="buyerHistory" class="history-list"></div></section>
+      <section class="history-section seller-summary"><div><p class="section-label">卖家数据</p><h2>我发布的商品表现</h2></div><div id="sellerSummary" class="seller-table"></div></section>
+    </section>
+
+    <section id="sellerPage" class="page" data-page-view="seller">
+      <div class="page-heading seller-heading"><div><p class="section-label">卖家中心</p><h1>管理我的虚拟商品</h1><p>价格策略仅自己可见，市场买家只能看到商品原价。</p></div><button id="createProductBtn" class="btn btn-red">＋ 发布模拟商品</button></div>
+      <div class="seller-note"><span>i</span><p><b>发布提示</b> 请只上传本人原创或已获得完整授权的图片；所有商品仅供站内模拟互动展示。</p></div>
+      <div id="sellerProducts" class="seller-table"></div>
+    </section>
+  </main>
+
+  <div id="profileModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+    <form id="profileForm" class="modal-card compact"><button type="button" class="modal-close" data-close="profileModal">×</button><p class="section-label">玩家身份</p><h2 id="profileTitle">给自己取个昵称</h2><label>昵称<input id="displayNameInput" name="display_name" maxlength="30" required placeholder="例如：快乐砍价人"></label><p class="form-hint">同一浏览器会保留你的虚拟身份和战绩。</p><button class="btn btn-primary btn-wide">保存昵称</button></form>
+  </div>
+
+  <div id="productModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+    <form id="productForm" class="modal-card product-form" enctype="multipart/form-data">
+      <button type="button" class="modal-close" data-close="productModal">×</button><p class="section-label">卖家中心</p><h2 id="productModalTitle">发布模拟商品</h2><input type="hidden" name="id" id="productId">
+      <div class="form-grid"><label>商品名称<input name="name" id="productName" maxlength="60" required placeholder="输入商品名称"></label><label class="full">商品介绍<textarea name="description" id="productDescription" maxlength="500" required placeholder="介绍商品特点与模拟砍价乐趣"></textarea></label>
+      <label class="full upload-field">商品图片<input type="file" name="image" id="productImage" accept="image/jpeg,image/png,image/webp"><span id="uploadPrompt">＋ 选择本人原创或已授权图片</span><small>JPG / PNG / WebP，最大 5MB</small></label>
+      <label>商品原价 <small>买家可见</small><input type="number" name="original_price" id="originalPrice" min="0.01" step="0.01" required placeholder="0.00"></label><label>商品优惠价 <small>买家不可见</small><input type="number" name="target_price" id="targetPrice" min="0.01" step="0.01" required placeholder="0.00"></label><label>商品成本价 <small>买家不可见</small><input type="number" name="cost_price" id="costPrice" min="0.01" step="0.01" required placeholder="0.00"></label></div>
+      <div class="price-rule">ⓘ 原价必须高于优惠价，优惠价必须高于成本价</div><div class="form-actions"><button type="button" class="btn btn-ghost" data-close="productModal">取消</button><button class="btn btn-red">发布商品</button></div>
+    </form>
+  </div>
+
+  <div id="uploadNoticeModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="uploadNoticeTitle">
+    <section class="modal-card legal-upload"><button type="button" class="modal-close" data-close="uploadNoticeModal">×</button><div class="legal-icon">🖼️</div><h2 id="uploadNoticeTitle">图片上传须知</h2><ol><li>禁止搬运淘宝、拼多多、京东等电商平台商品图、商家详情截图、他人摄影作品。</li><li>您承诺：上传图片为本人原创实拍，或是拥有完整商用授权的正版素材，不得上传含有商标、他人肖像、盗版影视画面、侵权美术素材等违规内容，不存在侵犯著作权、肖像权、商标权情形。</li><li>若因上传图片引发侵权投诉、法律纠纷，全部责任由上传用户自行承担。平台收到侵权通知后，有权直接下架相关图片。</li><li>用户上传图片，视为授予本站仅限站内展示、浏览的非独占使用权；图片著作权依旧归上传者本人。</li></ol><label class="check-row"><input id="uploadNoticeCheck" type="checkbox" disabled><span>我已认真阅读并充分知晓以上内容 <b id="uploadCountdown">（10 秒）</b></span></label><button id="acceptUploadNotice" class="btn btn-red btn-wide" disabled>同意并选择图片</button></section>
+  </div>
+
+  <div id="resultModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="resultTitle"><section class="modal-card result-card"><div id="resultIcon" class="result-icon">✓</div><h2 id="resultTitle">砍价成功</h2><p id="resultMessage"></p><button class="btn btn-primary btn-wide" data-close="resultModal">知道了</button></section></div>
+  <div id="achievementModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="achievementTitle"><section class="modal-card achievement-card"><div id="achievementGesture" class="gesture"></div><div class="medal">♛</div><p>新称号已解锁</p><h2 id="achievementTitle">砍价新兵</h2><p>每一次认真出价，都在让你离战将更近一步。</p><button class="btn btn-yellow btn-wide" data-close="achievementModal">收下称号</button></section></div>
+  <div id="confirmModal" class="modal hidden" role="dialog" aria-modal="true"><section class="modal-card compact"><h2>确认删除商品？</h2><p>商品、留言和相关砍价记录将一并删除，且无法恢复。</p><div class="form-actions"><button class="btn btn-ghost" data-confirm="no">取消</button><button class="btn btn-red" data-confirm="yes">确认删除</button></div></section></div>
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div><canvas id="fireworksCanvas"></canvas>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>
